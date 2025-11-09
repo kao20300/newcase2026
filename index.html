@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>接體通報</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+        <div id="container">
+        <main>
+            <section>
+                <!-- <h5>接案通報表單</h5> -->
+                <form id="newcaseform" action="newCaseQ.php" method="post">
+                    <div id="newcaseformc">
+                        <h5 class="p-1 mb-1 bg-danger text-white text-center">通報者聯絡資訊</h5>
+                        <div class="input-group">
+                            <div class="mb-1 input-group-text text-white bg-danger btn-outline-danger" id="btnGroupAddon" for="nc_addr">聯絡人</div>
+                            <input id="nc_contact" name="nc_contact" type="text" class="mb-1 form-control border-danger" placeholder="姓氏" aria-label="Input group example" aria-describedby="btnGroupAddon" autocomplete="off">
+                            <div class="mb-1 btn-group" role="group" aria-label="Basic radio toggle button group">
+                                <input type="radio" class="btn-check" id="nc_c_male" name="nc_c_sex" value="先生" autocomplete="off" checked>
+                                <label class="btn btn-outline-danger" for="nc_c_male">男</label>
+                                <input type="radio" class="btn-check" id="nc_c_female" name="nc_c_sex" value="女士" autocomplete="off">
+                                <label class="btn btn-outline-danger" for="nc_c_female">女</label>
+                            </div>
+                            <div class="mb-1 input-group">
+                                <div class="input-group-text text-white bg-danger btn-outline-danger" id="btnGroupAddon" for="nc_c_tel">電　話</div>
+                                <input id="nc_c_tel" name="nc_c_tel" type="tel" class="form-control border-danger" placeholder="聯絡人電話" aria-label="Input group example" aria-describedby="btnGroupAddon" autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="newcaseformnc">
+                        <h5 class="p-1 mb-1 bg-primary text-white text-center">案件基本資訊</h5>
+                        <div class="mb-1 d-flex btn-group text-primary" role="group" aria-label="Basic radio toggle button group">
+                            <h6 class="p-1 text-center text-primary">負責組別</h6>
+                            <input type="radio" class="btn-check" id="nc_a" name="nc_sequence" value="A組" autocomplete="off" checked>
+                            <label class="btn btn-outline-primary" for="nc_a">A</label>
+                            <input type="radio" class="btn-check" id="nc_b" name="nc_sequence" value="B組" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="nc_b">B</label>
+                            <!-- <input type="radio" class="btn-check" id="nc_c" name="nc_sequence" value="C組" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="nc_c">C</label> -->
+                            <input type="radio" class="btn-check" id="nc_d" name="nc_sequence" value="D組" autocomplete="off" checked>
+                            <label class="btn btn-outline-primary" for="nc_d">D</label>
+                        </div>
+                        <!-- <div class="mb-1 d-flex btn-group" role="group" aria-label="Basic radio toggle button group">
+                            <h6 class="p-1 text-center text-primary">出勤狀態</h6>
+                            <input type="radio" class="btn-check" id="nc_s_sort" name="nc_acbd" value="順接" autocomplete="off" checked>
+                            <label class="btn btn-outline-primary" for="nc_s_sort">順接</label>
+                            <input type="radio" class="btn-check" id="nc_s_proxy" name="nc_acbd" value="代接" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="nc_s_proxy">代接</label>
+                            <input type="radio" class="btn-check" id="nc_s_jump" name="nc_acbd" value="跳接" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="nc_s_jump">跳接</label>
+                        </div> -->
+                        <!--差異：不會自動調整按鈕長度and後方補上<div class="【d-flex】btn-group mb-1" role="group" aria-label="Button group with nested dropdown">-->
+                        <div class="mb-1 d-flex btn-group" role="group" aria-label="Basic radio toggle button group">
+                            <h6 class="p-1 text-center text-primary">案件性別</h6>
+                            <input type="radio" class="btn-check" id="nc_male" name="nc_sex" value="男" autocomplete="off" checked>
+                            <label class="btn btn-outline-primary" for="nc_male">男</label>
+                            <input type="radio" class="btn-check" id="nc_female" name="nc_sex" value="女" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="nc_female">女</label>
+                            <div class="btn-group" role="group" aria-label="Basic mixed styles example">
+                                <h6 class="p-1 text-center text-primary">年約</h6>
+                                <input id="nc_ancient" name="nc_age" value="老" class="btn-check" type="radio" checked>
+                                <label class="btn btn-outline-danger" for="nc_ancient">老</label>
+                                <input id="nc_old" name="nc_age" value="中" class="btn-check" type="radio">
+                                <label class="btn btn-outline-warning" for="nc_old">中</label>
+                                <input id="nc_middle" name="nc_age" class="btn-check" value="青" type="radio">
+                                <label class="btn btn-outline-dark" for="nc_middle">青</label>
+                                <input id="nc_young" name="nc_age" value="少" class="btn-check" type="radio">
+                                <label class="btn btn-outline-primary" for="nc_young">幼</label>
+                            </div>
+                        </div>
+                        <div class="mb-1 d-flex btn-group" role="group" aria-label="Basic radio toggle button group">
+                            <h6 class="p-1 text-center text-primary">治喪地點</h6>
+                            <input type="radio" class="btn-check" id="nc_l_parlor" name="nc_location" value="市殯" autocomplete="off" checked>
+                            <label class="btn btn-outline-primary" for="nc_l_parlor">市殯</label>
+                            <input type="radio" class="btn-check" id="nc_l_home" name="nc_location" value="喪宅" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="nc_l_home">自宅</label>
+                        </div>
+                        <div class="mb-1 input-group">
+                            <div class="bg-primary border-primary text-white input-group-text" id="btnGroupAddon" for="nc_addr">位址</div>
+                            <input id="nc_addr" name="nc_addr" type="text" class="form-control border-primary" placeholder="地址或概略標的，皆留意聯絡電話。" aria-label="Input group example" aria-describedby="btnGroupAddon">
+                        </div>
+                        <!--治喪地點
+                        <div class="input-group mb-1">
+                            <h6 class="p-1 text-center text-primary">治喪地點</h6>
+                            <input type="radio" class="btn-check" id="nc_l_parlor" name="nc_location" value="市殯" autocomplete="off" checked>
+                            <label class="btn btn-outline-primary" for="nc_l_parlor">市殯</label>
+                            <input type="radio" class="btn-check" id="nc_l_home" name="nc_location" value="喪宅" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="nc_l_home">喪宅</label>
+                            <input id="nc_addr" name="nc_addr" type="text" class="form-control border-primary" placeholder="地址或概略標的，皆留意聯絡電話。" aria-label="Example text with two button addons">
+                        </div>
+治喪地點-->
+                        <div class="d-flex btn-group mb-1" role="group" aria-label="Basic radio toggle button group">
+                            <h6 class="p-1 text-center text-primary">宗教</h6>
+                            <input type="radio" class="btn-check" name="nc_religion" id="nc_buddhism" value="佛教" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="nc_buddhism">佛教</label>
+                            <input type="radio" class="btn-check" name="nc_religion" id="nc_taoism" value="道教" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="nc_taoism">道教</label>
+                            <input type="radio" class="btn-check" name="nc_religion" id="nc_religion" value="尚待討論宗教別" autocomplete="off" checked>
+                            <label class="btn btn-outline-primary" for="nc_religion">待</label>
+                            <input type="radio" class="btn-check" name="nc_religion" id="nc_catholicism" value="天主教" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="nc_catholicism">天主</label>
+                            <input type="radio" class="btn-check" name="nc_religion" id="nc_christian" value="基督教" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="nc_christian">基督</label>
+                            <input type="radio" class="btn-check" name="nc_religion" id="nc_r_other" value="無" autocomplete="off">
+                            <label class="btn btn-outline-primary" for="nc_r_other">無</label>
+                        </div>
+                        <div>
+                            <p class="mb-0 bg-primary text-white text-center">常見需求</p>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="nc_backhome" name="nc_cb[]" value="大體先返宅後送市殯，" type="checkbox">
+                                <label class="form-check-label text-primary" for="nc_backhome">留氣返宅</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="nc_aidread" name="nc_cb[]" value="需先行助念，" type="checkbox">
+                                <label class="form-check-label text-primary" for="nc_aidread">先行助念</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="nc_nofamily" name="nc_cb[]" value="人員先遣，" type="checkbox">
+                                <label class="form-check-label text-primary" for="nc_nofamily">人員先遣</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="nc_bed" name="nc_cb[]" value="需先治喪宅備水床，" type="checkbox">
+                                <label class="form-check-label text-primary" for="nc_bed">需備水床</label>
+                            </div>
+                            <!-- <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="nc_DeathCertificate" name="nc_cb[]" value="需行政相驗，" type="checkbox">
+                                <label class="form-check-label text-primary" for="nc_DeathCertificate">行政相驗</label>
+                            </div> -->
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="nc_simple" name="nc_cb[]" value="簡易辦理" type="checkbox">
+                                <label class="form-check-label text-primary" for="nc_simple">簡易辦理</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="nc_accident" name="nc_cb[]" value="意外需刑事相驗，" type="checkbox">
+                                <label class="form-check-label text-primary" for="nc_accident">意外</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="nc_accident" name="nc_cb[]" value="意外需刑事相驗，" type="checkbox">
+                                <label class="form-check-label text-primary" for="nc_accident">自戕</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="nc_decay" name="nc_cb[]" value="腐屍，" type="checkbox">
+                                <label class="form-check-label text-primary" for="nc_decay">腐屍</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" id="nc_aid" name="nc_cb[]" value="無家屬" type="checkbox">
+                                <label class="form-check-label text-primary" for="nc_aid">無家屬</label>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" name="nc_description" id="nc_description" cols="30" rows="2" placeholder="特殊需求簡述"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="newcaseformv">
+                        <div>
+                            <h5 class="p-1 mb-1 bg-success text-white text-center">負責廠商</h5>
+                        </div>
+                        <div>
+                            <div class="mb-1 d-flex btn-group" role="group" aria-label="Basic radio toggle button group">
+                                <h6 class="p-1 text-center text-success">法　事</h6>
+                                <input type="radio" class="btn-check" name="nc_vendor" id="nc_v_cai" value="蔡師姐" autocomplete="off">
+                                <label class="btn btn-outline-success" for="nc_v_cai">蔡</label>
+                                <input type="radio" class="btn-check" name="nc_vendor" id="nc_v_yang" value="楊師姐" autocomplete="off">
+                                <label class="btn btn-outline-success" for="nc_v_yang">楊</label>
+                                <input type="radio" class="btn-check" name="nc_vendor" id="nc_v_pan" value="潘彩娥" autocomplete="off">
+                                <label class="btn btn-outline-success" for="nc_v_pan">潘</label>
+                                <input type="radio" class="btn-check" name="nc_vendor" id="nc_v_tsai" value="林俊明" autocomplete="off">
+                                <label class="btn btn-outline-success" for="nc_v_tsai">財</label>
+                                <input type="radio" class="btn-check" name="nc_vendor" id="nc_v_other" value="無／自理" autocomplete="off" checked>
+                                <label class="btn btn-outline-success" for="nc_v_other">無／自理</label>
+                            </div>
+                            <div class="mb-1 d-flex btn-group" role="group" aria-label="Basic radio toggle button group">
+                                <h6 class="p-1 text-center text-success">接體車</h6>
+                                <input class="btn-check" id="nc_need_transport" name="nc_transport" value="有" type="radio" checked>
+                                <label class="btn btn-outline-success" for="nc_need_transport">有</label>
+                                <input class="border-success" id="nc_ps_transport" name="nc_ps_transport" type="text" value="已派車">
+                                <input class="btn-check" id="nc_notneed_transport" name="nc_transport" value="無／自理" type="radio">
+                                <label class="btn btn-outline-success" for="nc_notneed_transport">無</label>
+                            </div>
+                            <div class="mb-1 d-flex btn-group" role="group" aria-label="Basic radio toggle button group">
+                                <h6 class="p-1 text-center text-success">飯　菜</h6>
+                                <input class="btn-check" id="nc_need_sacrifice" name="nc_sacrifice" value="送值班室" type="radio" checked>
+                                <label class="btn btn-outline-success" for="nc_need_sacrifice">公司</label>
+                                <input class="btn-check" id="nc_need_sacrificeVendor" name="nc_sacrifice" value="已通知廠商代送" type="radio">
+                                <label class="btn btn-outline-success" for="nc_need_sacrificeVendor">已通知廠商代送</label>
+                                <input class="btn-check" id="nc_notneed_sacrifice" name="nc_sacrifice" value="無／自理" type="radio">
+                                <label class="btn btn-outline-success" for="nc_notneed_sacrifice">無</label>
+                            </div>
+                            <div class="mb-1 d-flex btn-group" role="group" aria-label="Basic radio toggle button group">
+                                <h6 class="p-1 text-center text-success">豎靈物</h6>
+                                <input class="btn-check" id="nc_a_DH" name="nc_article" value="大戶" type="radio" checked>
+                                <label class="btn btn-outline-success" for="nc_a_DH">大戶</label>
+                                <input class="btn-check" id="nc_a_Oneself" name="nc_article" value="自行" type="radio">
+                                <label class="btn btn-outline-success" for="nc_a_Oneself">自行</label>
+                                <input class="btn-check" id="nc_a_notneed" name="nc_article" value="無" type="radio">
+                                <label class="btn btn-outline-success" for="nc_a_notneed">無</label>
+                            </div>
+                            <div class="mb-1 d-flex btn-group" role="group" aria-label="Basic radio toggle button group">
+                                <h6 class="p-1 text-center text-success">鐵　架</h6>
+                                <input class="btn-check" id="nc_need_shed" name="nc_shed" value="有(盧)" type="radio">
+                                <label class="btn btn-outline-success" for="nc_need_shed">有</label>
+                                <input id="nc_ps_shed" name="nc_ps_shed" type="text" class="border-success" value="禮儀師現場判斷後聯繫" aria-label="Example text with two button addons">
+                                <input class="btn-check" id="nc_notneed_shed" name="nc_shed" value="無／自理" type="radio" checked>
+                                <label class="btn btn-outline-success" for="nc_notneed_shed">無</label>
+                            </div>
+                            <div class="mb-1 d-flex btn-group" role="group" aria-label="Basic radio toggle button group">
+                                <h6 class="p-1 text-center text-success">花　商</h6>
+                                <input type="radio" class="btn-check" name="nc_flower" id="nc_f_dhl" value="東花林" autocomplete="off" checked>
+                                <label class="btn btn-outline-success" for="nc_f_dhl">東花林</label>
+                                <input type="radio" class="btn-check" name="nc_flower" id="nc_f_dh" value="大戶" autocomplete="off">
+                                <label class="btn btn-outline-success" for="nc_f_dh">大戶</label>
+                                <input type="radio" class="btn-check" name="nc_flower" id="nc_f_no" value="無／自理" autocomplete="off">
+                                <label class="btn btn-outline-success" for="nc_f_no">無／自理</label>
+                            </div>
+                            <div>
+                                <select name="nc_ps_flower" class="form-select form-select-lg mb-3" id="floatingSelect" aria-label="Floating label select example">
+                                    <option label="已聯絡並由花商送至">已聯絡並由花商送至</option>
+                                    <option label="已協調大慶人員代送" value="已協調大慶人員代送">已協調大慶人員代送</option>
+                                    <option label="已協調法事人員代送" value="已協調法事人員代送">已協調法事人員代送</option>
+                                    <option label="由執行組人員聯繫" value="由執行組人員聯繫" selected>由執行組人員聯繫</option>
+                                    <option label="沒需要也不必要" value="沒需要也不必要">沒需要也不必要</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <p class="d-grid gap-2 col-6 mx-auto">
+                        <input class="btn btn-primary" id="reset" name="reset" type="reset">
+                        <input class="btn btn-primary" id="submit" name="submit" value="送出" type="submit">
+                    </p> -->
+                </form>
+            </section>
+        </main>
+        <footer>
+            <!-- <h6>接體相關事項：</h6>
+            <ul>
+                <li>組別代理：為A、C互代；B、D互代。(110/4/1)</li>
+                <li>助理：由出勤接案禮儀師通知。(110/5/1)</li>
+                <li>大慶代送總廳豎靈物品加價時段為18：00～06：00。</li>
+                <li>接外場時人員調派優先使用權。(110/5/1)</li>
+                <li>Sapiente, dignissimos.</li>
+            </ul> -->
+        </footer>
+    </div>
+</body>
+</html>
